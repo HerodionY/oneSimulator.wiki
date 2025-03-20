@@ -43,3 +43,57 @@ update(DTNHost thisHost): Digunakan untuk memperbarui status dari host tertentu 
 getAllRankings(): Mengembalikan map yang berisi semua peringkat (PeopleRank) dari setiap host dalam jaringan.
 10. Mengambil Total Teman
 getTotalFriends(DTNHost host): Mengembalikan jumlah teman yang dimiliki oleh host tertentu, berdasarkan data yang disimpan dalam peopleRankUpdate.
+
+
+
+English : 
+Description of PeopleRankRouting Code
+PeopleRankRouting is a class that implements the PeopleRank-based routing algorithm within a distributed network context, such as Mobile Ad Hoc Networks (MANETs) or Delay Tolerant Networks (DTNs). The routing process here is based on the PeopleRank, or social rank, of a node (host) within the network. The algorithm directs messages to nodes with higher PeopleRank, considered more important or more connected in the network.
+
+Here is an explanation of the code section by section for the PeopleRankRouting class:
+
+1. Variable Declarations and Initialization
+dumpingFactor: The damping factor used to control the influence of friends on PeopleRank.
+treshold: The threshold for the duration of a connection that needs to be considered for calculating PeopleRank.
+peopleRankUpdate: A map storing the PeopleRank updates for each host, with a tuple containing the rank and the number of friends.
+connectionHistory: Stores the history of connection durations between hosts.
+startTimeStamps: Stores the start time of each connection for calculating the duration.
+hosts: A set that stores the connected hosts (friends) within the network.
+2. Constructor
+PeopleRankRouting(Settings s): This constructor initializes the object with configuration parameters (such as dumpingFactor and treshold) and sets up the necessary data structures (like connectionHistory, peopleRankUpdate, and hosts).
+
+PeopleRankRouting(PeopleRankRouting pr): A copy constructor that creates a copy of an existing PeopleRankRouting object.
+
+3. Methods connectionUp and doExchangeForNewConnection
+connectionUp(DTNHost thisHost, DTNHost peer): Handles the establishment of a new connection, although no further implementation is provided in the code.
+doExchangeForNewConnection(Connection con, DTNHost peer): Calculates and updates the start time of the connection for both hosts (thisHost and peer) when a new connection is established.
+4. Method connectionDown
+connectionDown(DTNHost thisHost, DTNHost peer): This method is called when the connection between two hosts is broken. It logs the duration of the connection and updates the connectionHistory. If the duration exceeds the threshold, the peer is added to the friend list (hosts), and PeopleRank is recalculated.
+5. Helper Methods
+getPreviousConnectionStartTime(DTNHost thisHost, DTNHost peer): Retrieves the start time of the last connection between two hosts for calculating the duration.
+getOtherDecisionEngine(DTNHost h): Retrieves the routing decision engine from another connected host (peer).
+6. Routing Methods
+isFinalDest(Message m, DTNHost aHost): Checks if the message has reached its final destination.
+newMessage(Message m): Detects new messages.
+shouldDeleteOldMessage(Message m, DTNHost hostReportingOld): Decides whether old messages should be deleted.
+shouldDeleteSentMessage(Message m, DTNHost otherHost): Decides whether sent messages should be deleted.
+shouldSaveReceivedMessage(Message m, DTNHost thisHost): Decides whether received messages should be saved.
+shouldSendMessageToHost(Message m, DTNHost otherHost, DTNHost thisHost): The main function to determine whether a message should be sent to another host based on PeopleRank. It uses PeopleRank to decide if the destination host has a higher rank than the sending host.
+7. PeopleRank Calculation
+calculatePeopleRank(DTNHost host): This method calculates the PeopleRank for a specific host using the formula:
+​
+![image](https://github.com/user-attachments/assets/22eab626-3fe3-43e1-989d-bef10b0d84cd)
+ 
+
+where d is the damping factor, PeR(N_j) is the PeopleRank of the friend, and |F(N_j)| is the number of friends of node N_j. This function computes PeopleRank based on the contributions from each friend that is connected.
+8. Replication and Update Methods
+replicate(): Creates a copy of the PeopleRankRouting object for replication purposes.
+update(DTNHost thisHost): Used to update the status of a specific host (though no specific implementation is provided in this code).
+9. Retrieve All Rankings
+getAllRankings(): Returns a map containing the PeopleRank of each host in the network.
+10. Get Total Friends
+getTotalFriends(DTNHost host): Returns the number of friends a particular host has, based on the data stored in peopleRankUpdate.
+Summary:
+PeopleRankRouting is an implementation of a PeopleRank-based algorithm for routing messages within a network. The algorithm approaches the routing problem by considering the "influence" or "importance" of nodes in the network, sending messages through nodes with higher PeopleRank, which are considered more central or more connected in the network. The class also provides mechanisms for updating connection status, recalculating PeopleRank after connections are broken, and making routing decisions based on ranking.
+
+The data structures used allow message processing based on social relationships, utilizing factors such as connection time and duration as a way to determine the strength of relationships between nodes.
