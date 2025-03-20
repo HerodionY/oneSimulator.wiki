@@ -47,6 +47,7 @@ getTotalFriends(DTNHost host): Mengembalikan jumlah teman yang dimiliki oleh hos
 
 
 English : 
+
 Description of PeopleRankRouting Code
 PeopleRankRouting is a class that implements the PeopleRank-based routing algorithm within a distributed network context, such as Mobile Ad Hoc Networks (MANETs) or Delay Tolerant Networks (DTNs). The routing process here is based on the PeopleRank, or social rank, of a node (host) within the network. The algorithm directs messages to nodes with higher PeopleRank, considered more important or more connected in the network.
 
