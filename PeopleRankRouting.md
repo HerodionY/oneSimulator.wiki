@@ -86,13 +86,18 @@ calculatePeopleRank(DTNHost host): This method calculates the PeopleRank for a s
  
 
 where d is the damping factor, PeR(N_j) is the PeopleRank of the friend, and |F(N_j)| is the number of friends of node N_j. This function computes PeopleRank based on the contributions from each friend that is connected.
+
 8. Replication and Update Methods
 replicate(): Creates a copy of the PeopleRankRouting object for replication purposes.
 update(DTNHost thisHost): Used to update the status of a specific host (though no specific implementation is provided in this code).
+
 9. Retrieve All Rankings
 getAllRankings(): Returns a map containing the PeopleRank of each host in the network.
+
 10. Get Total Friends
 getTotalFriends(DTNHost host): Returns the number of friends a particular host has, based on the data stored in peopleRankUpdate.
+
+
 Summary:
 PeopleRankRouting is an implementation of a PeopleRank-based algorithm for routing messages within a network. The algorithm approaches the routing problem by considering the "influence" or "importance" of nodes in the network, sending messages through nodes with higher PeopleRank, which are considered more central or more connected in the network. The class also provides mechanisms for updating connection status, recalculating PeopleRank after connections are broken, and making routing decisions based on ranking.
 
